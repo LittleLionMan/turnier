@@ -15,6 +15,7 @@
   --text: "Inter Variable", system-ui, sans-serif;
   --mass: 42rem;
   --breit: 68rem;
+  --kopf-hoehe: 57px;
 }
 
 *,
@@ -415,6 +416,9 @@ a:hover {
 }
 
 @media (min-width: 48rem) {
+  :root {
+     --kopf-hoehe: 69px;
+  }
   body {
     padding-bottom: 0;
   }

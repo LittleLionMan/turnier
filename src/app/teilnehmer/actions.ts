@@ -14,8 +14,8 @@ import { isAdminEmail, requireAdmin, requireUser } from "@/lib/session";
 import { errorState, readForm, type FormState } from "@/lib/validation";
 
 function refresh(): void {
-  revalidatePath("/teilnehmer");
-  revalidatePath("/admin");
+  revalidatePath("/teilnehmer", "layout");
+  revalidatePath("/admin", "layout");
 }
 
 function optionalText(maxLength: number) {

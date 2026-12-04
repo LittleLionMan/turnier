@@ -12,8 +12,8 @@ import { requireAdmin } from "@/lib/session";
 import { errorState, readForm, type FormState } from "@/lib/validation";
 
 function refresh(): void {
-  revalidatePath("/admin");
-  revalidatePath("/teilnehmer");
+  revalidatePath("/admin", "layout");
+  revalidatePath("/teilnehmer", "layout");
   revalidatePath("/");
 }
 

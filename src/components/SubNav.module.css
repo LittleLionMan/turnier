@@ -1,0 +1,65 @@
+.leiste {
+  position: sticky;
+  top: var(--kopf-hoehe);
+  z-index: 40;
+  margin: 1rem 0 2rem;
+  background: var(--weiss);
+}
+
+.leiste ul {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: inset 0 -3px 0 var(--kontur);
+}
+
+.leiste ul::-webkit-scrollbar {
+  display: none;
+}
+
+.leiste a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 0.9rem;
+  white-space: nowrap;
+  color: var(--tinte-2);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+}
+
+.leiste a:hover {
+  color: var(--kontur);
+}
+
+.leiste a[aria-current="page"] {
+  color: var(--kontur);
+  border-bottom-color: var(--rot);
+}
+
+.leiste a:focus-visible {
+  outline: 3px solid var(--gelb);
+  outline-offset: -3px;
+}
+
+.zahl {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--flaeche);
+  color: var(--kontur);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.leiste a[aria-current="page"] .zahl {
+  background: var(--kontur);
+  color: var(--weiss);
+}

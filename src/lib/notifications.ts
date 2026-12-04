@@ -50,7 +50,7 @@ export async function notifyProspectSuggested(name: string, hint: string | null,
     `<b>${escapeHtml(name)}</b>${hint ? ` – ${escapeHtml(hint)}` : ""}`,
     `Vorgeschlagen von ${escapeHtml(suggestedBy)}`,
     "",
-    `<a href="${appUrl("/teilnehmer#ehemalige")}">Zur Freigabe</a>`,
+    `<a href="${appUrl("/teilnehmer/ehemalige")}">Zur Freigabe</a>`,
   ];
   await sendTelegram(lines.join("\n"));
 }

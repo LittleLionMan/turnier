@@ -58,7 +58,7 @@ export async function updateParticipationAction(_previous: FormState, formData: 
     throw error;
   }
   await db.update(user).set({ name: parsed.data.firstName }).where(eq(user.id, sessionUser.id));
-  revalidatePath("/teilnehmer");
+  revalidatePath("/teilnehmer", "layout");
   revalidatePath("/profil");
   return { status: "success", message: "Deine Angaben sind gespeichert.", values };
 }
@@ -121,6 +121,6 @@ export async function deleteAccountAction(_previous: FormState, formData: FormDa
   }
   await auth.api.signOut({ headers: await headers() });
   await db.delete(user).where(eq(user.id, sessionUser.id));
-  revalidatePath("/teilnehmer");
+  revalidatePath("/teilnehmer", "layout");
   redirect("/?abgemeldet=1");
 }

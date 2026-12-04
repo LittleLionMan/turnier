@@ -267,3 +267,25 @@
   color: var(--tinte-2);
   background: var(--flaeche);
 }
+
+.aufgaben {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.5rem 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.aufgaben a {
+  display: block;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--gelb);
+  background: var(--flaeche);
+  color: var(--kontur);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.aufgaben a:hover {
+  background: var(--gelb);
+}

@@ -127,14 +127,26 @@ export async function findDuplicate(
   return rows.find((row) => sameName(row.name, name)) ?? null;
 }
 
-export async function prospectCounts(eventId: number): Promise<{ recruited: number; pending: number }> {
+export type ProspectCounts = {
+  recruited: number;
+  pending: number;
+  open: number;
+  informed: number;
+};
+
+export async function prospectCounts(eventId: number): Promise<ProspectCounts> {
   const rows = await db
     .select({ status: prospect.status, total: count() })
     .from(prospect)
     .where(eq(prospect.eventId, eventId))
     .groupBy(prospect.status);
   const totalFor = (status: ProspectStatus) => rows.find((row) => row.status === status)?.total ?? 0;
-  return { recruited: totalFor("angemeldet"), pending: totalFor("vorgeschlagen") };
+  return {
+    recruited: totalFor("angemeldet"),
+    pending: totalFor("vorgeschlagen"),
+    open: totalFor("offen"),
+    informed: totalFor("informiert"),
+  };
 }
 
 export async function prospectNamesAndHints(eventId: number): Promise<{ name: string; hint: string | null }[]> {
