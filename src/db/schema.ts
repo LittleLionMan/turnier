@@ -75,6 +75,7 @@ export const event = pgTable("event", {
   paypalMeUrl: text("paypal_me_url"),
   paymentEnabled: boolean("payment_enabled").notNull().default(false),
   genderEnabled: boolean("gender_enabled").notNull().default(false),
+  tournamentPublishedAt: timestamp("tournament_published_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -98,6 +99,39 @@ export const genderEnum = pgEnum("gender", ["weiblich", "maennlich", "divers"]);
 export const paymentStatusEnum = pgEnum("payment_status", ["offen", "bezahlt"]);
 export const foodChoiceEnum = pgEnum("food_choice", ["fleisch", "vegetarisch", "vegan"]);
 
+export const PHASE_KEYS = ["gruppe", "achtelfinale", "viertelfinale", "halbfinale", "platz3", "finale"] as const;
+
+export type PhaseKey = (typeof PHASE_KEYS)[number];
+
+export type PhaseTime = {
+  halves: 1 | 2;
+  halfMinutes: number;
+  halftimeMinutes: number;
+};
+
+export type PhaseTimes = Record<PhaseKey, PhaseTime>;
+
+export const DEFAULT_PHASE_TIMES: PhaseTimes = {
+  gruppe: { halves: 1, halfMinutes: 15, halftimeMinutes: 0 },
+  achtelfinale: { halves: 1, halfMinutes: 15, halftimeMinutes: 0 },
+  viertelfinale: { halves: 1, halfMinutes: 15, halftimeMinutes: 0 },
+  halbfinale: { halves: 2, halfMinutes: 10, halftimeMinutes: 3 },
+  platz3: { halves: 2, halfMinutes: 10, halftimeMinutes: 3 },
+  finale: { halves: 2, halfMinutes: 15, halftimeMinutes: 5 },
+};
+
+export const phaseEnum = pgEnum("phase", PHASE_KEYS);
+
+export type TeamSource =
+  | { kind: "team"; teamId: number }
+  | { kind: "group"; group: number; place: number }
+  | { kind: "winner"; code: string }
+  | { kind: "loser"; code: string };
+
+export const matchStatusEnum = pgEnum("match_status", ["geplant", "laeuft", "beendet"]);
+export const programKindEnum = pgEnum("program_kind", ["programm", "turnier"]);
+export const divisionEnum = pgEnum("division", ["gemischt", "herren", "damen"]);
+export const tournamentFormatEnum = pgEnum("tournament_format", ["jeder_gegen_jeden", "gruppen_ko", "ko"]);
 export const prospectStatusEnum = pgEnum("prospect_status", ["vorgeschlagen", "offen", "informiert", "angemeldet"]);
 export const contactMethodEnum = pgEnum("contact_method", ["anruf", "nachricht", "persoenlich", "social_media"]);
 
@@ -135,6 +169,7 @@ export const registration = pgTable(
     playsTournament: boolean("plays_tournament").notNull().default(false),
     positions: text("positions").array().notNull().default([]),
     gender: genderEnum("gender"),
+    assignedDivision: divisionEnum("assigned_division"),
     insuranceAccepted: boolean("insurance_accepted").notNull().default(false),
     foodChoice: foodChoiceEnum("food_choice"),
     drinkChoices: text("drink_choices").array().notNull().default([]),
@@ -175,6 +210,116 @@ export const registrationHelperRole = pgTable(
   (table) => [primaryKey({ columns: [table.registrationId, table.helperRoleId] })],
 );
 
+export const programItem = pgTable("program_item", {
+  id: serial("id").primaryKey(),
+  eventId: integer("event_id")
+    .notNull()
+    .references(() => event.id, { onDelete: "cascade" }),
+  position: integer("position").notNull(),
+  startTime: text("start_time"),
+  title: text("title").notNull(),
+  description: text("description"),
+  kind: programKindEnum("kind").notNull().default("programm"),
+  fieldCount: integer("field_count").notNull().default(1),
+  gapMinutes: integer("gap_minutes").notNull().default(5),
+  refereesPerMatch: integer("referees_per_match").notNull().default(2),
+});
+
+export const tournament = pgTable(
+  "tournament",
+  {
+    id: serial("id").primaryKey(),
+    eventId: integer("event_id")
+      .notNull()
+      .references(() => event.id, { onDelete: "cascade" }),
+    division: divisionEnum("division").notNull(),
+    format: tournamentFormatEnum("format").notNull().default("gruppen_ko"),
+    minTeamSize: integer("min_team_size").notNull().default(8),
+    groupCount: integer("group_count").notNull().default(2),
+    advancePerGroup: integer("advance_per_group").notNull().default(2),
+    thirdPlaceMatch: boolean("third_place_match").notNull().default(false),
+    phaseTimes: jsonb("phase_times").$type<PhaseTimes>().notNull().default(DEFAULT_PHASE_TIMES),
+  },
+  (table) => [uniqueIndex("tournament_event_division_idx").on(table.eventId, table.division)],
+);
+
+export const team = pgTable("team", {
+  id: serial("id").primaryKey(),
+  tournamentId: integer("tournament_id")
+    .notNull()
+    .references(() => tournament.id, { onDelete: "cascade" }),
+  number: integer("number").notNull(),
+  name: text("name").notNull(),
+  groupIndex: integer("group_index"),
+  captainId: integer("captain_id").references(() => registration.id, { onDelete: "set null" }),
+  captainElectedAt: timestamp("captain_elected_at", { withTimezone: true }),
+});
+
+export const captainVote = pgTable("captain_vote", {
+  voterId: integer("voter_id")
+    .primaryKey()
+    .references(() => registration.id, { onDelete: "cascade" }),
+  candidateId: integer("candidate_id")
+    .notNull()
+    .references(() => registration.id, { onDelete: "cascade" }),
+  teamId: integer("team_id")
+    .notNull()
+    .references(() => team.id, { onDelete: "cascade" }),
+});
+
+export const teamMember = pgTable("team_member", {
+  registrationId: integer("registration_id")
+    .primaryKey()
+    .references(() => registration.id, { onDelete: "cascade" }),
+  teamId: integer("team_id")
+    .notNull()
+    .references(() => team.id, { onDelete: "cascade" }),
+});
+
+export const match = pgTable(
+  "match",
+  {
+    id: serial("id").primaryKey(),
+    tournamentId: integer("tournament_id")
+      .notNull()
+      .references(() => tournament.id, { onDelete: "cascade" }),
+    code: text("code").notNull(),
+    phase: phaseEnum("phase").notNull(),
+    groupIndex: integer("group_index"),
+    sequence: integer("sequence").notNull(),
+    field: integer("field").notNull(),
+    startMinute: integer("start_minute").notNull(),
+    durationMinutes: integer("duration_minutes").notNull(),
+    homeSource: jsonb("home_source").$type<TeamSource>().notNull(),
+    awaySource: jsonb("away_source").$type<TeamSource>().notNull(),
+    homeTeamId: integer("home_team_id").references(() => team.id, { onDelete: "set null" }),
+    awayTeamId: integer("away_team_id").references(() => team.id, { onDelete: "set null" }),
+    timekeeperTeamId: integer("timekeeper_team_id").references(() => team.id, { onDelete: "set null" }),
+    status: matchStatusEnum("status").notNull().default("geplant"),
+    homeGoals: integer("home_goals").notNull().default(0),
+    awayGoals: integer("away_goals").notNull().default(0),
+    homeSevenMeters: integer("home_seven_meters"),
+    awaySevenMeters: integer("away_seven_meters"),
+    half: integer("half").notNull().default(1),
+    clockSeconds: integer("clock_seconds").notNull().default(0),
+    clockRunningSince: timestamp("clock_running_since", { withTimezone: true }),
+  },
+  (table) => [uniqueIndex("match_tournament_code_idx").on(table.tournamentId, table.code)],
+);
+
+export const matchReferee = pgTable(
+  "match_referee",
+  {
+    matchId: integer("match_id")
+      .notNull()
+      .references(() => match.id, { onDelete: "cascade" }),
+    registrationId: integer("registration_id")
+      .notNull()
+      .references(() => registration.id, { onDelete: "cascade" }),
+  },
+  (table) => [primaryKey({ columns: [table.matchId, table.registrationId] })],
+);
+
 export const registrationRelations = relations(registration, ({ one, many }) => ({
   user: one(user, { fields: [registration.userId], references: [user.id] }),
   event: one(event, { fields: [registration.eventId], references: [event.id] }),
@@ -195,6 +340,13 @@ export const registrationHelperRoleRelations = relations(registrationHelperRole,
 export type Gender = (typeof genderEnum.enumValues)[number];
 export type PaymentStatus = (typeof paymentStatusEnum.enumValues)[number];
 export type FoodChoice = (typeof foodChoiceEnum.enumValues)[number];
+export type Division = (typeof divisionEnum.enumValues)[number];
+export type TournamentFormat = (typeof tournamentFormatEnum.enumValues)[number];
+export type ProgramItemRow = typeof programItem.$inferSelect;
+export type TournamentRow = typeof tournament.$inferSelect;
+export type TeamRow = typeof team.$inferSelect;
+export type MatchRow = typeof match.$inferSelect;
+export type MatchStatus = (typeof matchStatusEnum.enumValues)[number];
 export type ProspectStatus = (typeof prospectStatusEnum.enumValues)[number];
 export type ContactMethod = (typeof contactMethodEnum.enumValues)[number];
 export type EventRow = typeof event.$inferSelect;

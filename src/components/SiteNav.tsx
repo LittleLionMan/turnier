@@ -17,13 +17,17 @@ type NavItem = {
 type SiteNavProps = {
   loggedIn: boolean;
   admin: boolean;
+  tournament: boolean;
 };
 
-function navItems({ loggedIn, admin }: SiteNavProps): NavItem[] {
+function navItems({ loggedIn, admin, tournament }: SiteNavProps): NavItem[] {
   const items: NavItem[] = [
     { href: "/", label: "Start", shortLabel: "Start", icon: "start", desktop: false },
     { href: "/teilnehmer", label: "Wer ist dabei?", shortLabel: "Dabei", icon: "teilnehmer", desktop: true },
   ];
+  if (tournament) {
+    items.push({ href: "/turnier", label: "Turnier", shortLabel: "Turnier", icon: "turnier", desktop: true });
+  }
   if (admin) {
     items.push({ href: "/admin", label: "Admin", shortLabel: "Admin", icon: "admin", desktop: true });
   }

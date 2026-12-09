@@ -1,10 +1,14 @@
-import { and, asc, count, eq, inArray, ne } from "drizzle-orm";
+import { and, asc, count, eq, inArray, ne, or } from "drizzle-orm";
 import { db } from "@/db";
 import {
+  captainVote,
   helperRole,
   registration,
   registrationHelperRole,
+  team,
+  teamMember,
   user,
+  type Division,
   type EventRow,
   type FoodChoice,
   type Gender,
@@ -27,6 +31,7 @@ export type RegistrationDetails = {
   playsTournament: boolean;
   positions: string[];
   gender: Gender | null;
+  assignedDivision: Division | null;
   insuranceAccepted: boolean;
   foodChoice: FoodChoice | null;
   drinkChoices: string[];
@@ -122,6 +127,13 @@ export async function saveParticipation(
       .returning({ id: registration.id });
 
     await tx.delete(registrationHelperRole).where(eq(registrationHelperRole.registrationId, saved.id));
+    if (!input.playsTournament) {
+      await tx.delete(teamMember).where(eq(teamMember.registrationId, saved.id));
+      await tx.update(team).set({ captainId: null, captainElectedAt: null }).where(eq(team.captainId, saved.id));
+      await tx
+        .delete(captainVote)
+        .where(or(eq(captainVote.voterId, saved.id), eq(captainVote.candidateId, saved.id)));
+    }
     if (chosenRoles.length > 0) {
       await tx
         .insert(registrationHelperRole)
@@ -187,6 +199,7 @@ export async function listRegistrations(eventId: number, userId?: string): Promi
       playsTournament: row.playsTournament,
       positions: row.positions,
       gender: row.gender,
+      assignedDivision: row.assignedDivision,
       insuranceAccepted: row.insuranceAccepted,
       foodChoice: row.foodChoice,
       drinkChoices: row.drinkChoices,

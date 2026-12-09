@@ -29,7 +29,7 @@ import {
 import {
   credentialsSchema,
   errorState,
-  participationSchema,
+  participationSchemaFor,
   readForm,
   readGuestPreferences,
   withoutSecrets,
@@ -73,7 +73,7 @@ export async function registerAction(_previous: FormState, formData: FormData): 
   }
 
   const credentials = credentialsSchema.safeParse(values);
-  const participation = participationSchema.safeParse(values);
+    const participation = participationSchemaFor(eventRow.genderEnabled).safeParse(values);
   if (!credentials.success || !participation.success) {
     const fieldErrors = {
       ...(credentials.success ? {} : errorState(credentials.error, values).fieldErrors),

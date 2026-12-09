@@ -11,9 +11,19 @@ export type SubNavItem = {
   count?: number;
 };
 
-export function SubNav({ label, items }: { label: string; items: SubNavItem[] }) {
+type SubNavProps = {
+  label: string;
+  items: SubNavItem[];
+  secondary?: boolean;
+};
+
+export function SubNav({ label, items, secondary = false }: SubNavProps) {
   const pathname = usePathname();
   const listRef = useRef<HTMLUListElement>(null);
+  const activeHref = items
+    .map((item) => item.href)
+    .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
+    .sort((a, b) => b.length - a.length)[0];
 
   useEffect(() => {
     const list = listRef.current;
@@ -24,11 +34,11 @@ export function SubNav({ label, items }: { label: string; items: SubNavItem[] })
   }, [pathname]);
 
   return (
-    <nav className={styles.leiste} aria-label={label}>
+    <nav className={secondary ? `${styles.leiste} ${styles.zweit}` : styles.leiste} aria-label={label}>
       <ul ref={listRef}>
         {items.map((item) => (
           <li key={item.href}>
-            <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+            <Link href={item.href} aria-current={item.href === activeHref ? "page" : undefined}>
               {item.label}
               {item.count !== undefined && <span className={styles.zahl}>{item.count}</span>}
             </Link>

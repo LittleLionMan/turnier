@@ -63,3 +63,18 @@
   background: var(--kontur);
   color: var(--weiss);
 }
+
+.zweit {
+  position: static;
+  margin: -1rem 0 2rem;
+}
+
+.zweit ul {
+  box-shadow: inset 0 -1px 0 var(--linie);
+}
+
+.zweit a {
+  min-height: 40px;
+  font-size: 0.9rem;
+  border-bottom-width: 3px;
+}

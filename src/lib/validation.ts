@@ -113,6 +113,18 @@ export const participationSchema = z
     }
   });
 
+export function participationSchemaFor(genderEnabled: boolean) {
+  return participationSchema.superRefine((data, ctx) => {
+    if (genderEnabled && data.playsTournament && data.gender === null) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["gender"],
+        message: "Bitte gib dein Geschlecht an. Wir brauchen es für die Einteilung in Damen- und Herrenturnier.",
+      });
+    }
+  });
+}
+
 export type ParticipationInput = z.output<typeof participationSchema>;
 
 export const credentialsSchema = z

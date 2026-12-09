@@ -1,0 +1,70 @@
+.abschnitt {
+  max-width: var(--mass);
+}
+
+.liste {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  border-top: 3px solid var(--kontur);
+}
+
+.liste li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.liste li > span:first-child {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.erledigt > span:first-child {
+  background: var(--gruen);
+  color: var(--weiss);
+}
+
+.offen > span:first-child {
+  background: var(--rot);
+  color: var(--weiss);
+}
+
+.status {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.status p {
+  margin: 0;
+}
+
+.zurueck > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--rot-tief);
+}
+
+.zurueck > summary::-webkit-details-marker {
+  display: none;
+}
+
+.zurueck form {
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background: var(--flaeche);
+}
+
+.zurueck p {
+  margin: 0 0 0.75rem;
+}

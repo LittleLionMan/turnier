@@ -298,7 +298,14 @@ export function ParticipationFields({
             {genderEnabled && (
               <div className="feld">
                 <label htmlFor="gender">Geschlecht</label>
-                <select id="gender" name="gender" defaultValue={textValue(values, "gender")} aria-describedby="gender-hilfe">
+                <select
+                  id="gender"
+                  name="gender"
+                  required
+                  defaultValue={textValue(values, "gender")}
+                  aria-describedby="gender-hilfe"
+                  {...invalidProps(errors, "gender")}
+                >
                   <option value="">Bitte wählen</option>
                   {GENDER_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -306,6 +313,7 @@ export function ParticipationFields({
                     </option>
                   ))}
                 </select>
+                <FieldError errors={errors} name="gender" />
                 <p className="feld-hilfe" id="gender-hilfe">
                   Wir brauchen die Angabe für die Einteilung in Damen- und Herrenturnier.
                 </p>

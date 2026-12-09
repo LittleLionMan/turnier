@@ -1,0 +1,169 @@
+.abschnitt {
+  margin-top: 3rem;
+  max-width: var(--mass);
+}
+
+.abschnitt:first-child {
+  margin-top: 0;
+}
+
+.ablauf {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  border-top: 3px solid var(--kontur);
+}
+
+.ablauf > li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.ablauf > .turnierPunkt {
+  padding-inline: 0.75rem;
+  background: var(--flaeche);
+  border-left: 4px solid var(--gelb);
+}
+
+.uhrzeit {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.inhalt {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.titel {
+  font-weight: 700;
+}
+
+.beschreibung {
+  margin: 0;
+  color: var(--tinte-2);
+}
+
+.aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.aktionen form {
+  margin: 0;
+}
+
+.bearbeiten > summary,
+.entfernen > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+
+.bearbeiten > summary::-webkit-details-marker,
+.entfernen > summary::-webkit-details-marker,
+.neu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.entfernen > summary {
+  color: var(--rot-tief);
+}
+
+.bearbeiten[open],
+.entfernen[open] {
+  flex-basis: 100%;
+}
+
+.bearbeiten[open] > form,
+.neu[open] > form {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  background: var(--weiss);
+  border: 1px solid var(--linie);
+}
+
+.neu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.formular {
+  display: grid;
+  gap: 1rem;
+}
+
+.zeitTitel {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.vorschau {
+  margin: 0.5rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid var(--gelb);
+  background: var(--flaeche);
+  font-size: 0.95rem;
+}
+
+.phasen {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.phasen legend {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.phase {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linie);
+}
+
+.phaseName {
+  font-weight: 600;
+}
+
+.phaseFelder {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.phaseFelder label {
+  font-size: 0.85rem;
+}
+
+@media (min-width: 40rem) {
+  .abschnitt {
+    margin-top: 4rem;
+  }
+
+  .abschnitt:first-child {
+    margin-top: 0;
+  }
+
+  .phase {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    align-items: end;
+  }
+}

@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getSessionUser, isAdminEmail } from "@/lib/session";
+import { getCurrentEvent } from "@/lib/event";
 import styles from "./SiteHeader.module.css";
 import { SiteNav } from "./SiteNav";
 
 export async function SiteHeader() {
-  const user = await getSessionUser();
+  const [user, eventRow] = await Promise.all([getSessionUser(), getCurrentEvent()]);
   const admin = user !== null && isAdminEmail(user.email);
+  const tournament = admin || (user !== null && eventRow.tournamentPublishedAt !== null);
 
   return (
     <header className={styles.kopf}>
@@ -18,7 +20,7 @@ export async function SiteHeader() {
             <small>SC Münster 08 Handball</small>
           </span>
         </Link>
-        <SiteNav loggedIn={user !== null} admin={admin} />
+        <SiteNav loggedIn={user !== null} admin={admin} tournament={tournament} />
       </div>
     </header>
   );

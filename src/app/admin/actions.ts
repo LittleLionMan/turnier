@@ -2,10 +2,12 @@
 
 import { and, eq, max } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
 import { contactMethodEnum, event, helperRole, prospect, registration, user } from "@/db/schema";
 import { getCurrentEvent } from "@/lib/event";
+import { playersWithoutGender, sendGenderReminders } from "@/lib/gender-reminder";
 import { isSameProspect, MAX_IMPORT_ROWS } from "@/lib/prospect-import";
 import { prospectNamesAndHints } from "@/lib/prospects";
 import { requireAdmin } from "@/lib/session";
@@ -91,8 +93,19 @@ export async function updateEventAction(_previous: FormState, formData: FormData
     .update(event)
     .set({ ...rest, feeCents: fee })
     .where(eq(event.id, eventRow.id));
+
+  const reminders = !eventRow.genderEnabled && rest.genderEnabled ? await playersWithoutGender(eventRow.id) : [];
+  if (reminders.length > 0) after(() => sendGenderReminders(reminders));
+
   refresh();
-  return { status: "success", message: "Gespeichert.", values };
+  return {
+    status: "success",
+    message:
+      reminders.length === 0
+        ? "Gespeichert."
+        : `Gespeichert. ${reminders.length === 1 ? "1 Spieler wird" : `${reminders.length} Spieler werden`} per Mail gebeten, das Geschlecht nachzutragen.`,
+    values,
+  };
 }
 
 const helperRoleSchema = z.object({

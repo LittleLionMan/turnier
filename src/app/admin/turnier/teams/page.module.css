@@ -1,0 +1,214 @@
+.abschnitt {
+  margin-top: 3rem;
+}
+
+.abschnitt:first-child {
+  margin-top: 0;
+}
+
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.kopf h2 {
+  margin: 0;
+}
+
+.start {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--flaeche);
+  border-left: 4px solid var(--gelb);
+}
+
+.start p {
+  margin: 0;
+}
+
+.wuerfeln {
+  margin: 0.75rem 0 1.5rem;
+}
+
+.wuerfeln > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--rot-tief);
+  list-style: none;
+}
+
+.wuerfeln > summary::-webkit-details-marker {
+  display: none;
+}
+
+.wuerfeln form {
+  max-width: var(--mass);
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background: var(--flaeche);
+}
+
+.wuerfeln p {
+  margin: 0 0 0.75rem;
+}
+
+.offen {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 2px dashed var(--kontur);
+}
+
+.offen h3 {
+  margin: 0;
+}
+
+.offen > p {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.raster {
+  display: grid;
+  gap: 1rem;
+}
+
+.team {
+  border: 2px solid var(--kontur);
+  background: var(--weiss);
+}
+
+.team header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--kontur);
+  color: var(--weiss);
+}
+
+.team h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.anzahl {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fehlt {
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  background: var(--rot);
+  color: var(--weiss);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.mitglieder,
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mitglieder > li,
+.liste > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--linie);
+}
+
+.mitglieder > li:last-child {
+  border-bottom: 0;
+}
+
+.offen .mitglieder > li {
+  padding-inline: 0;
+}
+
+.liste {
+  max-width: var(--mass);
+  margin-top: 1rem;
+  border-top: 3px solid var(--kontur);
+}
+
+.liste > li {
+  padding-inline: 0;
+}
+
+.spieler {
+  display: grid;
+  min-width: 0;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.tw {
+  padding: 0.05rem 0.35rem;
+  background: var(--gelb);
+  color: var(--kontur);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.details {
+  font-size: 0.85rem;
+  color: var(--tinte-2);
+}
+
+.jahre {
+  font-variant-numeric: tabular-nums;
+}
+
+.warnung {
+  background: color-mix(in srgb, var(--rot) 8%, transparent);
+}
+
+.warnText {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rot-tief);
+}
+
+.wechsel {
+  margin: 0;
+}
+
+.wechsel select {
+  min-height: 36px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 40rem) {
+  .raster {
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  }
+
+  .abschnitt {
+    margin-top: 4rem;
+  }
+
+  .abschnitt:first-child {
+    margin-top: 0;
+  }
+}

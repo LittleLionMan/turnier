@@ -19,6 +19,8 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           { href: "/admin", label: "Überblick" },
           { href: "/admin/anmeldungen", label: "Anmeldungen", count: entries.length },
           { href: "/admin/ehemalige", label: "Ehemalige", count: prospects.pending > 0 ? prospects.pending : undefined },
+          { href: "/admin/turnier", label: "Turnier" },
+          { href: "/admin/kampfgericht", label: "Kampfgericht" },
           { href: "/admin/einstellungen", label: "Einstellungen" },
         ]}
       />

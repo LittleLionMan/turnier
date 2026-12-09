@@ -1,0 +1,357 @@
+.vorschau {
+  margin-bottom: 0;
+}
+
+.abschnitt {
+  margin-top: 2.5rem;
+}
+
+.abschnitt:first-child {
+  margin-top: 0;
+}
+
+.abschnitt > h2 {
+  margin-top: 0;
+}
+
+.ablauf,
+.spiele,
+.kader {
+  list-style: none;
+  max-width: 46rem;
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid var(--kontur);
+}
+
+.ablauf > li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.ablauf p {
+  margin: 0.15rem 0 0;
+  color: var(--tinte-2);
+}
+
+.ablauf > .turnierPunkt {
+  padding-inline: 0.75rem;
+  background: var(--flaeche);
+  border-left: 4px solid var(--gelb);
+}
+
+.titel {
+  font-weight: 700;
+}
+
+.uhr {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.spiele > li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.spiele > li.meins {
+  padding-inline: 0.75rem;
+  background: color-mix(in srgb, var(--gelb) 22%, var(--weiss));
+  border-left: 4px solid var(--gelb);
+}
+
+.spiele > li[data-status="beendet"] .uhr {
+  color: var(--tinte-2);
+}
+
+.spiele > li[data-status="laeuft"] {
+  border-left: 4px solid var(--rot);
+  padding-inline: 0.75rem;
+}
+
+.zeit {
+  display: grid;
+}
+
+.feld {
+  font-size: 0.8rem;
+  color: var(--tinte-2);
+}
+
+.spiel {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.runde {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--tinte-2);
+}
+
+.live {
+  padding: 0.05rem 0.4rem;
+  background: var(--rot);
+  color: var(--weiss);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.paarung {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+.liveUhr {
+  font-weight: 700;
+  color: var(--rot-tief);
+  font-variant-numeric: tabular-nums;
+}
+
+.paarung > span:last-child {
+  text-align: right;
+}
+
+.stand {
+  min-width: 3.2rem;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.eigenes {
+  text-decoration: underline;
+  text-decoration-color: var(--gelb);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
+.spiele + p {
+  margin-top: 0.5rem;
+}
+
+.dienste {
+  font-size: 0.85rem;
+  color: var(--tinte-2);
+}
+
+.tabelleBlock {
+  max-width: 46rem;
+  margin-bottom: 2.5rem;
+}
+
+.tabelleBlock h2 {
+  margin-bottom: 0.75rem;
+}
+
+.scroller {
+  overflow-x: auto;
+}
+
+.tabelle {
+  min-width: 30rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabelle th[scope="row"] {
+  text-align: left;
+  color: var(--kontur);
+  font-weight: 700;
+}
+
+.tabelle td,
+.tabelle thead th:not(:nth-child(2)) {
+  text-align: center;
+}
+
+.tabelle tr.meins {
+  background: color-mix(in srgb, var(--gelb) 22%, var(--weiss));
+}
+
+.punkte {
+  font-weight: 700;
+}
+
+.koRunde h3 {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.teamRaster {
+  display: grid;
+  gap: 1rem;
+}
+
+.team {
+  border: 2px solid var(--kontur);
+}
+
+.team header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--kontur);
+  color: var(--weiss);
+}
+
+.team h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.meinTeam header {
+  background: var(--gelb);
+  color: var(--kontur);
+}
+
+.team ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.team li,
+.kader > li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--linie);
+}
+
+.team li:last-child {
+  border-bottom: 0;
+}
+
+.kader > li {
+  padding-inline: 0;
+}
+
+.kader > li.ich {
+  padding-inline: 0.75rem;
+  background: color-mix(in srgb, var(--gelb) 22%, var(--weiss));
+}
+
+.name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.kapitaen {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.umbenennen {
+  display: grid;
+  gap: 1rem;
+  max-width: 24rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--flaeche);
+}
+
+.wahl {
+  list-style: none;
+  max-width: 46rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  border-top: 3px solid var(--kontur);
+}
+
+.wahl > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.wahl > li.gewaehlt {
+  padding-inline: 0.75rem;
+  background: color-mix(in srgb, var(--gelb) 22%, var(--weiss));
+}
+
+.wahl form {
+  margin: 0;
+}
+
+.kandidat {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.stimmen {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--tinte-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.balken {
+  position: relative;
+  width: 6rem;
+  height: 0.5rem;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+}
+
+.balken > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--kontur);
+}
+
+.teamKopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.teamKopf h2 {
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .teamRaster {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  }
+
+  .abschnitt {
+    margin-top: 3.5rem;
+  }
+
+  .abschnitt:first-child {
+    margin-top: 0;
+  }
+}

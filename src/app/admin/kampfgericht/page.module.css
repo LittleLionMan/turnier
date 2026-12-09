@@ -1,0 +1,361 @@
+.seite {
+  display: grid;
+  gap: 2rem;
+}
+
+.felder {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.felder a {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--kontur);
+  color: var(--kontur);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.felder a[aria-current="page"] {
+  background: var(--kontur);
+  color: var(--weiss);
+}
+
+.pult {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  padding: 1.5rem;
+  background: var(--kontur);
+  color: var(--weiss);
+  text-align: center;
+}
+
+.pult :global(.knopf):hover {
+  background: var(--gelb);
+  color: var(--kontur);
+}
+
+.runde {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.live {
+  padding: 0.1rem 0.5rem;
+  background: var(--rot);
+  color: var(--weiss);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bereit {
+  padding: 0.1rem 0.5rem;
+  background: var(--gelb);
+  color: var(--kontur);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.uhrZeile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 4vw, 2.5rem);
+}
+
+.uhrZeile form {
+  margin: 0;
+}
+
+.schubs {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 2px solid color-mix(in srgb, var(--weiss) 60%, var(--kontur));
+  border-radius: 50%;
+  background: transparent;
+  color: var(--weiss);
+  cursor: pointer;
+}
+
+.schubs:hover {
+  border-color: var(--gelb);
+  color: var(--gelb);
+}
+
+.schubs:focus-visible {
+  outline: 3px solid var(--gelb);
+  outline-offset: 2px;
+}
+
+.schubs:active {
+  transform: scale(0.94);
+}
+
+.schubs svg {
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.schubs text {
+  fill: currentColor;
+  stroke: none;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.vorzeitig {
+  width: 100%;
+  max-width: 32rem;
+}
+
+.vorzeitig > summary {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--weiss) 70%, var(--kontur));
+  text-decoration: underline;
+}
+
+.vorzeitig[open] > form {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--weiss);
+  color: var(--kontur);
+  text-align: left;
+}
+
+.vorziehen {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.uhr {
+  font-family: var(--display);
+  font-size: clamp(4rem, 14vw, 8rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--weiss);
+}
+
+.uhr[data-laeuft="false"] {
+  color: color-mix(in srgb, var(--weiss) 55%, var(--kontur));
+}
+
+.uhr[data-ueberzogen="true"] {
+  color: var(--gelb);
+}
+
+.uhrKnoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.pfiff {
+  margin: 0;
+  color: var(--gelb);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.uhrKnoepfe form,
+.torKnoepfe form {
+  margin: 0;
+}
+
+.anzeige {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.seiteTeam {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--weiss) 8%, var(--kontur));
+}
+
+.teamName {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.tore {
+  font-family: var(--display);
+  font-size: clamp(4rem, 12vw, 7rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.torKnoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.tor {
+  min-width: 8rem;
+  min-height: 3.5rem;
+  font-size: 1.2rem;
+}
+
+.abpfiff {
+  width: 100%;
+  max-width: 32rem;
+}
+
+.abpfiff > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.abpfiff > summary::-webkit-details-marker {
+  display: none;
+}
+
+.abpfiff[open] > form {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--weiss);
+  color: var(--kontur);
+  text-align: left;
+}
+
+.naechstes {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  padding: 1.5rem;
+  background: var(--flaeche);
+  border-left: 6px solid var(--gelb);
+}
+
+.naechstes h2 {
+  margin: 0;
+}
+
+.naechstes .runde {
+  justify-content: flex-start;
+  color: var(--tinte-2);
+}
+
+.paarung {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.paarung span {
+  margin-inline: 0.5rem;
+  color: var(--tinte-2);
+}
+
+.anpfiff {
+  min-width: 12rem;
+  min-height: 3.5rem;
+  font-size: 1.2rem;
+}
+
+.listen {
+  display: grid;
+  gap: 2rem;
+}
+
+.listen h2 {
+  margin: 0 0 0.75rem;
+}
+
+.kurzliste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid var(--kontur);
+}
+
+.kurzliste > li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.zeit {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.korrektur > summary {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ergebnis {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.ergebnis p {
+  margin: 0;
+}
+
+.ergebnisFelder {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.verzugBox > summary {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.verzug {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 26rem;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background: var(--flaeche);
+}
+
+@media (min-width: 60rem) {
+  .listen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

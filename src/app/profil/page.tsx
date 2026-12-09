@@ -145,6 +145,15 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
         </div>
       )}
 
+      {entry && eventRow.genderEnabled && entry.playsTournament && entry.gender === null && (
+        <div className="hinweis" role="status">
+          <p>
+            <strong>Bitte gib noch dein Geschlecht an.</strong> Es gibt ein Damen- und ein Herrenturnier. Ohne die Angabe
+            können wir dich keinem Team zuordnen. <a href="#gender">Zum Feld</a>
+          </p>
+        </div>
+      )}
+
       {entry && (
         <section className={styles.status} aria-labelledby="status-titel">
           <h2 id="status-titel">Dein Status</h2>

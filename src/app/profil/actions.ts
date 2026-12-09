@@ -15,7 +15,7 @@ import { requireUser } from "@/lib/session";
 import {
   emailSchema,
   errorState,
-  participationSchema,
+  participationSchemaFor,
   passwordChangeSchema,
   readForm,
   readGuestPreferences,
@@ -25,10 +25,10 @@ import {
 export async function updateParticipationAction(_previous: FormState, formData: FormData): Promise<FormState> {
   const sessionUser = await requireUser();
   const values = readForm(formData);
-  const parsed = participationSchema.safeParse(values);
+  const eventRow = await getCurrentEvent();
+  const parsed = participationSchemaFor(eventRow.genderEnabled).safeParse(values);
   if (!parsed.success) return errorState(parsed.error, values);
 
-  const eventRow = await getCurrentEvent();
   const existing = await findRegistrationForUser(eventRow.id, sessionUser.id);
   const open = isRegistrationOpen(eventRow);
 
