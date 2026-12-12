@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CaptainSection } from "./CaptainSection";
-import { fullName } from "@/lib/event";
+import { displayName } from "@/lib/event";
 import { groupLetter } from "@/lib/schedule";
 import { loadTournamentView, tournamentAccess } from "@/lib/tournament-view";
 import { MatchList } from "../MatchList";
@@ -47,7 +47,7 @@ export default async function MyTeamPage() {
           {members.map((member) => (
             <li key={member.id} className={member.id === me.id ? styles.ich : undefined}>
               <span className={styles.name}>
-                {fullName(member.firstName, member.nickname)}
+                {displayName(member.firstName, member.nickname)}
                 {member.id === me.id && <span className="leise"> (du)</span>}
                 {member.id === myTeam.captainId && <span className="marke marke-gelb">Kapitän</span>}
               </span>

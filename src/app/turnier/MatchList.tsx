@@ -1,5 +1,5 @@
 import type { MatchRow } from "@/db/schema";
-import { fullName } from "@/lib/event";
+import { displayName } from "@/lib/event";
 import { matchTitle, sourceLabel } from "@/lib/match-labels";
 import { formatClock } from "@/lib/schedule";
 import { DIVISION_LABELS } from "@/lib/tournament";
@@ -35,7 +35,7 @@ export function MatchList({ view, matches, showDuties = true, highlightOwn = tru
           .filter((entry) => entry.matchId === row.id)
           .map((entry) => view.people.get(entry.registrationId))
           .filter((person) => person !== undefined)
-          .map((person) => fullName(person.firstName, person.nickname));
+          .map((person) => displayName(person.firstName, person.nickname));
         const sevenMeters =
           row.homeSevenMeters !== null && row.awaySevenMeters !== null
             ? ` (7 m ${row.homeSevenMeters}:${row.awaySevenMeters})`

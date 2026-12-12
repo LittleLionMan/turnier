@@ -1,4 +1,4 @@
-import { fullName } from "@/lib/event";
+import { displayName } from "@/lib/event";
 import { requiredVotes, teamVotes } from "@/lib/captain";
 import type { RegistrationDetails } from "@/lib/registrations";
 import { isAdminEmail } from "@/lib/session";
@@ -22,7 +22,7 @@ export async function CaptainSection({ team, members, me, votingOpen }: CaptainS
       <section className={styles.abschnitt} aria-labelledby="kapitaen-titel">
         <h2 id="kapitaen-titel">Kapitän</h2>
         <p className={styles.kapitaen}>
-          <span className="marke marke-gelb">Kapitän</span> {fullName(captain.firstName, captain.nickname)}
+          <span className="marke marke-gelb">Kapitän</span> {displayName(captain.firstName, captain.nickname)}
           {captain.id === me.id && " (du)"}
         </p>
         {captain.id === me.id && (
@@ -63,7 +63,7 @@ export async function CaptainSection({ team, members, me, votingOpen }: CaptainS
             <li key={member.id} className={chosen ? styles.gewaehlt : undefined}>
               <div className={styles.kandidat}>
                 <span className={styles.name}>
-                  {fullName(member.firstName, member.nickname)}
+                  {displayName(member.firstName, member.nickname)}
                   {member.id === me.id && <span className="leise"> (du)</span>}
                 </span>
                 {organizer ? (

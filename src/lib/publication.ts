@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { event, type EventRow } from "@/db/schema";
-import { fullName, isRegistrationOpen } from "./event";
+import { displayName, isRegistrationOpen } from "./event";
 import { appUrl, sendMail } from "./mail";
 import { listRegistrations } from "./registrations";
 import { formatClock } from "./schedule";
@@ -66,7 +66,7 @@ export async function sendTeamMails(eventRow: EventRow): Promise<void> {
     for (const member of members) {
       const teammates = members
         .filter((other) => other.id !== member.id)
-        .map((other) => fullName(other.firstName, other.nickname));
+        .map((other) => displayName(other.firstName, other.nickname));
       try {
         await sendMail({
           to: member.email,

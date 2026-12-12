@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fullName } from "@/lib/event";
+import { displayName } from "@/lib/event";
 import { groupLetter } from "@/lib/schedule";
 import { DIVISION_LABELS } from "@/lib/tournament";
 import { loadTournamentView, tournamentAccess } from "@/lib/tournament-view";
@@ -38,7 +38,7 @@ export default async function TeamsPage() {
                     {members.map((member) => (
                       <li key={member.id}>
                         <span className={styles.name}>
-                          {fullName(member.firstName, member.nickname)}
+                          {displayName(member.firstName, member.nickname)}
                           {member.id === teamEntry.captainId && <span className="marke marke-gelb">Kapitän</span>}
                         </span>
                         <span className="leise">{member.positions.join(", ")}</span>
