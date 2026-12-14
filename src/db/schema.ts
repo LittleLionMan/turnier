@@ -73,6 +73,7 @@ export const event = pgTable("event", {
   location: text("location"),
   feeCents: integer("fee_cents").notNull().default(1000),
   paypalMeUrl: text("paypal_me_url"),
+  whatsappGroupUrl: text("whatsapp_group_url"),
   paymentEnabled: boolean("payment_enabled").notNull().default(false),
   genderEnabled: boolean("gender_enabled").notNull().default(false),
   tournamentPublishedAt: timestamp("tournament_published_at", { withTimezone: true }),

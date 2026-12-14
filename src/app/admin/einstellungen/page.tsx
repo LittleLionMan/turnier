@@ -31,6 +31,7 @@ export default async function SettingsPage() {
             location: eventRow.location ?? "",
             fee: (eventRow.feeCents / 100).toFixed(2).replace(".", ","),
             paypalMeUrl: eventRow.paypalMeUrl ?? "",
+            whatsappGroupUrl: eventRow.whatsappGroupUrl ?? "",
             paymentEnabled: eventRow.paymentEnabled ? "on" : "",
             genderEnabled: eventRow.genderEnabled ? "on" : "",
           }}

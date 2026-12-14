@@ -1,0 +1,1 @@
+ALTER TABLE "event" ADD COLUMN "whatsapp_group_url" text;

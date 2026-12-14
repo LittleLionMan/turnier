@@ -142,6 +142,15 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
             <strong>Du bist angemeldet.</strong> Eine Bestätigung ist per Mail unterwegs. Hier kannst du alle Angaben
             jederzeit ändern.
           </p>
+          {eventRow.whatsappGroupUrl && (
+            <p>
+              Noch nicht in unserer WhatsApp-Gruppe zum Turnier?{" "}
+              <a href={eventRow.whatsappGroupUrl} target="_blank" rel="noopener noreferrer">
+                Hier kommst du rein
+              </a>
+              .
+            </p>
+          )}
         </div>
       )}
 

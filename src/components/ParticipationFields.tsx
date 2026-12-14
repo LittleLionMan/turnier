@@ -321,7 +321,7 @@ export function ParticipationFields({
             )}
             <div className="hinweis">
               <p>
-                <strong>Versicherung:</strong> [Platzhalter] Wer kein Vereinsmitglied ist, ist beim Turnier nicht über
+                <strong>Versicherung:</strong> Wer kein Vereinsmitglied ist, ist beim Turnier nicht über
                 den Verein versichert. Du spielst auf eigenes Risiko und bist nur über deine private Versicherung
                 abgesichert.
               </p>

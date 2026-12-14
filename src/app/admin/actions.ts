@@ -66,6 +66,18 @@ const eventSettingsSchema = z
         z
           .url({ hostname: /^(www\.)?paypal\.me$/, message: "Bitte einen Link wie https://paypal.me/name." })
           .nullable(),
+    ),
+    whatsappGroupUrl: z
+      .string()
+      .trim()
+      .transform((value) => value || null)
+      .pipe(
+        z
+          .url({
+            hostname: /^chat\.whatsapp\.com$/,
+            message: "Bitte einen Einladungslink wie https://chat.whatsapp.com/….",
+          })
+          .nullable(),
       ),
     paymentEnabled: z
       .string()

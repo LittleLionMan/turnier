@@ -83,6 +83,22 @@ export function EventSettingsForm({ initialValues }: { initialValues: RawFormVal
           <p className="feld-hilfe">Ohne Link sehen Teilnehmer nur den Hinweis, dass Zahlungsinfos folgen.</p>
         </div>
       </div>
+      <div className="feld">
+        <label htmlFor="whatsappGroupUrl">Einladungslink zur WhatsApp-Gruppe</label>
+        <input
+          id="whatsappGroupUrl"
+          name="whatsappGroupUrl"
+          type="url"
+          placeholder="https://chat.whatsapp.com/…"
+          defaultValue={textValue(values, "whatsappGroupUrl")}
+          {...invalidProps(errors, "whatsappGroupUrl")}
+        />
+        <FieldError errors={errors} name="whatsappGroupUrl" />
+        <p className="feld-hilfe">
+          Neue Teilnehmer bekommen ihn nach der Anmeldung auf der Seite und in der Bestätigungsmail. Leer lassen, um ihn
+          nicht anzuzeigen.
+        </p>
+      </div>
       <label className="haken">
         <input type="checkbox" name="paymentEnabled" defaultChecked={values?.paymentEnabled === "on"} />
         <span>

@@ -155,6 +155,9 @@ export async function registerAction(_previous: FormState, formData: FormData): 
         "",
         ...(entry ? paymentMailLines(eventRow, entry) : []),
         "",
+        ...(eventRow.whatsappGroupUrl
+          ? ["Falls du noch nicht in unserer WhatsApp-Gruppe bist, komm gern dazu:", eventRow.whatsappGroupUrl, ""]
+          : []),
         `Deine Angaben kannst du jederzeit in deinem Profil ändern: ${appUrl("/profil")}`,
         "",
         "Sportliche Grüße",
