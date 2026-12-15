@@ -1,6 +1,7 @@
 import { asc, eq, inArray, or } from "drizzle-orm";
 import { db } from "@/db";
-import { captainVote, match, team, teamMember, type TeamRow } from "@/db/schema";
+import { captainVote, match, team, teamMember, tournament, type TeamRow } from "@/db/schema";
+import { TEAM_NAME_PREFIX } from "./tournament";
 
 export type TeamWithMembers = TeamRow & { memberIds: number[] };
 
@@ -25,13 +26,18 @@ export async function listTeams(tournamentId: number): Promise<TeamWithMembers[]
 export async function replaceTeams(tournamentId: number, teams: number[][]): Promise<void> {
   const memberIds = teams.flat();
   await db.transaction(async (tx) => {
+    const [owner] = await tx
+      .select({ division: tournament.division })
+      .from(tournament)
+      .where(eq(tournament.id, tournamentId));
+    const prefix = TEAM_NAME_PREFIX[owner?.division ?? "gemischt"];
     await tx.delete(match).where(eq(match.tournamentId, tournamentId));
     await tx.delete(team).where(eq(team.tournamentId, tournamentId));
     if (memberIds.length > 0) await tx.delete(teamMember).where(inArray(teamMember.registrationId, memberIds));
     for (const [index, members] of teams.entries()) {
       const [created] = await tx
         .insert(team)
-        .values({ tournamentId, number: index + 1, name: `Team ${index + 1}` })
+        .values({ tournamentId, number: index + 1, name: `${prefix} ${index + 1}` })
         .returning({ id: team.id });
       if (members.length > 0) {
         await tx.insert(teamMember).values(members.map((registrationId) => ({ registrationId, teamId: created.id })));

@@ -17,11 +17,11 @@ export async function sendGenderReminders(recipients: { email: string; firstName
         text: [
           `Hallo ${recipient.firstName},`,
           "",
-          "beim Ehemaligenturnier gibt es ein Damen- und ein Herrenturnier. Damit wir dich einem Team zuordnen können, brauchen wir noch dein Geschlecht.",
+          "beim Ehemaligenturnier wird es nun ein Damen- und ein Herrenturnier. Damit wir dich einem Team zuordnen können, brauchen wir noch dein Geschlecht.",
           "",
           `Du kannst es in deinem Profil nachtragen: ${appUrl("/profil")}`,
           "",
-          "Ohne die Angabe können wir dich bei der Teameinteilung nicht berücksichtigen.",
+          "Die Angabe erleichtert die spätere Organisation für uns. Bedenke auch, falls du jemanden mit angemeldet hast, die oder der eventuell Interesse hat in dem zweiten Turnier mitzuspielen, diese Person bei dir als Begleitung abzumelden. Sie oder er sollte sich selber anmelden.",
           "",
           "Sportliche Grüße",
           "Das Orga-Team",

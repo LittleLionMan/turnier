@@ -6,10 +6,12 @@ import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
 import { contactMethodEnum, event, helperRole, prospect, registration, user } from "@/db/schema";
-import { getCurrentEvent } from "@/lib/event";
+import { getCurrentEvent, isPaymentActive } from "@/lib/event";
 import { playersWithoutGender, sendGenderReminders } from "@/lib/gender-reminder";
 import { isSameProspect, MAX_IMPORT_ROWS } from "@/lib/prospect-import";
+import { sendPaymentOpenedMails } from "@/lib/payment-mail";
 import { prospectNamesAndHints } from "@/lib/prospects";
+import { listRegistrations } from "@/lib/registrations";
 import { requireAdmin } from "@/lib/session";
 import { errorState, readForm, type FormState } from "@/lib/validation";
 
@@ -109,15 +111,27 @@ export async function updateEventAction(_previous: FormState, formData: FormData
   const reminders = !eventRow.genderEnabled && rest.genderEnabled ? await playersWithoutGender(eventRow.id) : [];
   if (reminders.length > 0) after(() => sendGenderReminders(reminders));
 
+  const updated = { ...eventRow, ...rest, feeCents: fee };
+  const payers =
+    !isPaymentActive(eventRow) && isPaymentActive(updated)
+      ? (await listRegistrations(eventRow.id)).filter((entry) => entry.paymentState === "offen")
+      : [];
+  if (payers.length > 0) after(() => sendPaymentOpenedMails(updated, payers));
+
+  const notes = ["Gespeichert."];
+  if (reminders.length > 0) {
+    notes.push(
+      `${reminders.length === 1 ? "1 Spieler wird" : `${reminders.length} Spieler werden`} per Mail gebeten, das Geschlecht nachzutragen.`,
+    );
+  }
+  if (payers.length > 0) {
+    notes.push(
+      `${payers.length === 1 ? "1 Teilnehmer bekommt" : `${payers.length} Teilnehmer bekommen`} die Zahlungsinfos per Mail.`,
+    );
+  }
+
   refresh();
-  return {
-    status: "success",
-    message:
-      reminders.length === 0
-        ? "Gespeichert."
-        : `Gespeichert. ${reminders.length === 1 ? "1 Spieler wird" : `${reminders.length} Spieler werden`} per Mail gebeten, das Geschlecht nachzutragen.`,
-    values,
-  };
+  return { status: "success", message: notes.join(" "), values };
 }
 
 const helperRoleSchema = z.object({

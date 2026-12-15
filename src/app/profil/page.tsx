@@ -8,6 +8,7 @@ import {
   isPaymentActive,
   isRegistrationOpen,
   paymentCode,
+  paypalLink,
 } from "@/lib/event";
 import { exemptionSentence, helperRoleOptions } from "@/lib/helper-roles";
 import { amountDue, findRegistrationForUser, type RegistrationDetails } from "@/lib/registrations";
@@ -43,11 +44,6 @@ function toFormValues(entry: RegistrationDetails): RawFormValues {
     guestChildren: String(entry.guestChildren),
     ...guestPreferencesToForm(entry.guestPreferences),
   };
-}
-
-function paypalLink(baseUrl: string, cents: number): string {
-  const amount = (cents / 100).toFixed(2);
-  return `${baseUrl.replace(/\/+$/, "")}/${amount}EUR`;
 }
 
 function guestText(adults: number): string {

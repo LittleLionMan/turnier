@@ -32,3 +32,21 @@ export function sourceLabel(source: TeamSource, teamNames: Map<number, string>):
       return `Verlierer ${codeTitle(source.code)}`;
   }
 }
+
+export function distinctPersonLabels(
+  ids: Iterable<number>,
+  nameOf: (id: number) => string | undefined,
+  teamOf: (id: number) => string | undefined,
+): Map<number, string> {
+  const unique = [...new Set(ids)];
+  const names = new Map(unique.map((id) => [id, nameOf(id) ?? "?"]));
+  const counts = new Map<string, number>();
+  for (const name of names.values()) counts.set(name, (counts.get(name) ?? 0) + 1);
+  return new Map(
+    unique.map((id) => {
+      const name = names.get(id) ?? "?";
+      const team = teamOf(id);
+      return [id, (counts.get(name) ?? 0) > 1 && team ? `${name} (${team})` : name];
+    }),
+  );
+}

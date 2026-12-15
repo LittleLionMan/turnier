@@ -52,6 +52,11 @@ export function isPaymentActive(eventRow: EventRow): boolean {
   return eventRow.paymentEnabled && Boolean(eventRow.paypalMeUrl);
 }
 
+export function paypalLink(baseUrl: string, cents: number): string {
+  const amount = (cents / 100).toFixed(2);
+  return `${baseUrl.replace(/\/+$/, "")}/${amount}EUR`;
+}
+
 export const FEE_PENDING_NOTE =
   "Für Speis und Trank werden wir euch wohl ein paar Kröten abzwacken müssen. Wie viel und wie ihr bezahlt, sagen wir euch rechtzeitig.";
 

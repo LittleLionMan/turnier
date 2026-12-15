@@ -32,57 +32,59 @@ export default async function StandingsPage() {
 
         return (
           <section key={row.id} className={styles.abschnitt} aria-label={DIVISION_LABELS[row.division]}>
-            {groups.map((group) => {
-              const members = teams.filter((entry) => group === null || entry.groupIndex === group);
-              const table = standings(
-                members.map((entry) => entry.id),
-                groupMatches.filter((entry) => group === null || entry.groupIndex === group),
-              );
-              return (
-                <div key={group ?? "alle"} className={styles.tabelleBlock}>
-                  <h2>{prefix}{group === null ? "Tabelle" : `Gruppe ${groupLetter(group)}`}</h2>
-                  <div className={styles.scroller}>
-                    <table className={`tabelle ${styles.tabelle}`}>
-                      <thead>
-                        <tr>
-                          <th scope="col">Platz</th>
-                          <th scope="col">Team</th>
-                          <th scope="col" title="Spiele">Sp</th>
-                          <th scope="col" title="Siege">S</th>
-                          <th scope="col" title="Unentschieden">U</th>
-                          <th scope="col" title="Niederlagen">N</th>
-                          <th scope="col">Tore</th>
-                          <th scope="col" title="Tordifferenz">Diff</th>
-                          <th scope="col" title="Punkte">Pkt</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {table.map((entry, index) => (
-                          <tr key={entry.teamId} className={entry.teamId === myTeamId ? styles.meins : undefined}>
-                            <td>{index + 1}.</td>
-                            <th scope="row">{view.teamNames.get(entry.teamId)}</th>
-                            <td>{entry.played}</td>
-                            <td>{entry.won}</td>
-                            <td>{entry.drawn}</td>
-                            <td>{entry.lost}</td>
-                            <td>
-                              {entry.goalsFor}:{entry.goalsAgainst}
-                            </td>
-                            <td>{entry.goalsFor - entry.goalsAgainst > 0 ? "+" : ""}{entry.goalsFor - entry.goalsAgainst}</td>
-                            <td className={styles.punkte}>{entry.points}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              );
-            })}
             {groups.length > 0 && (
-              <p className="feld-hilfe">
-                2 Punkte für einen Sieg, 1 für ein Unentschieden. Bei Gleichstand entscheiden der direkte Vergleich, dann
-                die Tordifferenz, dann die geschossenen Tore.
-              </p>
+              <div className={styles.gruppenphase}>
+                {groups.map((group) => {
+                  const members = teams.filter((entry) => group === null || entry.groupIndex === group);
+                  const table = standings(
+                    members.map((entry) => entry.id),
+                    groupMatches.filter((entry) => group === null || entry.groupIndex === group),
+                  );
+                  return (
+                    <div key={group ?? "alle"} className={styles.tabelleBlock}>
+                      <h2>{prefix}{group === null ? "Tabelle" : `Gruppe ${groupLetter(group)}`}</h2>
+                      <div className={styles.scroller}>
+                        <table className={`tabelle ${styles.tabelle}`}>
+                          <thead>
+                            <tr>
+                              <th scope="col">Platz</th>
+                              <th scope="col">Team</th>
+                              <th scope="col" title="Spiele">Sp</th>
+                              <th scope="col" title="Siege">S</th>
+                              <th scope="col" title="Unentschieden">U</th>
+                              <th scope="col" title="Niederlagen">N</th>
+                              <th scope="col">Tore</th>
+                              <th scope="col" title="Tordifferenz">Diff</th>
+                              <th scope="col" title="Punkte">Pkt</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {table.map((entry, index) => (
+                              <tr key={entry.teamId} className={entry.teamId === myTeamId ? styles.meins : undefined}>
+                                <td>{index + 1}.</td>
+                                <th scope="row">{view.teamNames.get(entry.teamId)}</th>
+                                <td>{entry.played}</td>
+                                <td>{entry.won}</td>
+                                <td>{entry.drawn}</td>
+                                <td>{entry.lost}</td>
+                                <td>
+                                  {entry.goalsFor}:{entry.goalsAgainst}
+                                </td>
+                                <td>{entry.goalsFor - entry.goalsAgainst > 0 ? "+" : ""}{entry.goalsFor - entry.goalsAgainst}</td>
+                                <td className={styles.punkte}>{entry.points}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  );
+                })}
+                <p className="feld-hilfe">
+                  2 Punkte für einen Sieg, 1 für ein Unentschieden. Bei Gleichstand entscheiden der direkte Vergleich, dann
+                  die Tordifferenz, dann die geschossenen Tore.
+                </p>
+              </div>
             )}
 
             {koMatches.length > 0 && (

@@ -1,6 +1,6 @@
 import type { MatchRow } from "@/db/schema";
 import { displayName } from "@/lib/event";
-import { matchTitle, sourceLabel } from "@/lib/match-labels";
+import { distinctPersonLabels, matchTitle, sourceLabel } from "@/lib/match-labels";
 import { formatClock } from "@/lib/schedule";
 import { DIVISION_LABELS } from "@/lib/tournament";
 import type { TournamentView } from "@/lib/tournament-view";
@@ -23,6 +23,19 @@ export function MatchList({ view, matches, showDuties = true, highlightOwn = tru
   const block = view.programItems.find((item) => item.kind === "turnier");
   const myTeamId = view.myTeam?.id ?? null;
   const serverNow = new Date().toISOString();
+  const teamOfPerson = new Map(
+    view.tournaments.flatMap((entry) =>
+      entry.teams.flatMap((team) => team.memberIds.map((memberId) => [memberId, team.name] as const)),
+    ),
+  );
+  const refereeNames = distinctPersonLabels(
+    view.referees.map((entry) => entry.registrationId),
+    (id) => {
+      const person = view.people.get(id);
+      return person ? displayName(person.firstName, person.nickname) : undefined;
+    },
+    (id) => teamOfPerson.get(id),
+  );
 
   if (matches.length === 0) return <p className="leise">Keine Spiele.</p>;
 
@@ -33,9 +46,7 @@ export function MatchList({ view, matches, showDuties = true, highlightOwn = tru
         const mine = highlightOwn && myTeamId !== null && (row.homeTeamId === myTeamId || row.awayTeamId === myTeamId);
         const refs = view.referees
           .filter((entry) => entry.matchId === row.id)
-          .map((entry) => view.people.get(entry.registrationId))
-          .filter((person) => person !== undefined)
-          .map((person) => displayName(person.firstName, person.nickname));
+          .map((entry) => refereeNames.get(entry.registrationId) ?? "?");
         const sevenMeters =
           row.homeSevenMeters !== null && row.awaySevenMeters !== null
             ? ` (7 m ${row.homeSevenMeters}:${row.awaySevenMeters})`

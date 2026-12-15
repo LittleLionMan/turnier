@@ -12,6 +12,7 @@ import {
   phaseDuration,
   planTournament,
   seededRandom,
+  refereesPerMatchFor,
   type PlannedMatch,
 } from "./schedule";
 import { listTeams } from "./teams";
@@ -245,7 +246,7 @@ export async function redistributeDuties(eventRow: EventRow, onlyMissing = false
     })),
     teams.flat().map((entry) => entry.id),
     referees ?? [],
-    block.refereesPerMatch,
+    refereesPerMatchFor(block.refereesPerMatch, rows.length, referees?.length ?? 0),
     block.gapMinutes,
     fixed,
   );

@@ -113,9 +113,11 @@ export function ProgramItemForm({ itemId, isTournament = false, initialValues }:
               name="refereesPerMatch"
               defaultValue={textValue(values, "refereesPerMatch") || "2"}
             >
+            <label htmlFor={`${prefix}refereesPerMatch`}>Schiedsrichter pro Spiel, höchstens</label>
               <option value="1">1</option>
               <option value="2">2</option>
             </select>
+            <p className="feld-hilfe">Zwei gibt es nur, wenn dabei niemand mehr als zwei Spiele pfeifen muss.</p>
           </div>
         </div>
       )}

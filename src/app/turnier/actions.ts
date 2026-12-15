@@ -2,12 +2,14 @@
 
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
 import { team } from "@/db/schema";
-import { castVote, nameTaken } from "@/lib/captain";
+import { castVote, nameTaken, sendCaptainMail } from "@/lib/captain";
 import { loadTournamentView, tournamentAccess } from "@/lib/tournament-view";
 import { errorState, readForm, type FormState } from "@/lib/validation";
+
 
 function refresh(): void {
   revalidatePath("/turnier", "layout");
@@ -19,7 +21,16 @@ export async function voteCaptainAction(candidateId: number | null): Promise<voi
   if (!access.allowed || access.eventRow.tournamentPublishedAt === null) return;
   const view = await loadTournamentView(access);
   if (!view.me) return;
-  await castVote(access.eventRow.id, view.me.id, candidateId);
+  const result = await castVote(access.eventRow.id, view.me.id, candidateId);
+  if (result === "gewaehlt" && candidateId !== null) {
+    after(async () => {
+      try {
+        await sendCaptainMail(candidateId);
+      } catch (error) {
+        console.error("Kapitänsmail konnte nicht gesendet werden", error);
+      }
+    });
+  }
   refresh();
 }
 
@@ -38,7 +49,7 @@ export async function renameTeamAction(_previous: FormState, formData: FormData)
   if (!access.allowed || !myTeam || !view.me || myTeam.captainId !== view.me.id) {
     return { status: "error", message: "Den Teamnamen kann nur euer Kapitän ändern.", values };
   }
-  if (await nameTaken(myTeam.id, myTeam.tournamentId, parsed.data.name)) {
+  if (await nameTaken(myTeam.id, access.eventRow.id, parsed.data.name)) {
     return {
       status: "error",
       message: "Bitte prüfe die markierten Felder.",

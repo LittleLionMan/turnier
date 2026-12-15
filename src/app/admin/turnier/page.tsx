@@ -39,7 +39,7 @@ export default async function TournamentAdminPage() {
                 {item.kind === "turnier" && (
                   <span className="leise">
                     {item.fieldCount} {item.fieldCount === 1 ? "Spielfeld" : "Spielfelder"}, {item.gapMinutes} min Pause
-                    zwischen den Spielen, {item.refereesPerMatch} Schiedsrichter pro Spiel
+                    zwischen den Spielen, bis zu {item.refereesPerMatch} Schiedsrichter pro Spiel
                   </span>
                 )}
                 {item.description && <p className={styles.beschreibung}>{item.description}</p>}

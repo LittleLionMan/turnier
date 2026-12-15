@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { fullName, getCurrentEvent } from "@/lib/event";
-import { matchTitle, sourceLabel } from "@/lib/match-labels";
+import { distinctPersonLabels, matchTitle, sourceLabel } from "@/lib/match-labels";
 import { listRegistrations } from "@/lib/registrations";
-import { formatClock, groupLetter, matchKey } from "@/lib/schedule";
+import { formatClock, groupLetter, MAX_REFEREE_GAMES, matchKey, refereesPerMatchFor } from "@/lib/schedule";
 import { dependencyKeys, listMatches, listMatchReferees, refereePool } from "@/lib/schedule-store";
 import { requireAdmin } from "@/lib/session";
 import { listTeams } from "@/lib/teams";
@@ -29,7 +29,18 @@ export default async function ScheduleAdminPage() {
   const block = programItems.find((item) => item.kind === "turnier");
   const nextItem = block ? programItems[programItems.indexOf(block) + 1] : undefined;
   const teamNames = new Map(teamsByTournament.flat().map((entry) => [entry.id, entry.name]));
-  const people = new Map(entries.map((entry) => [entry.id, fullName(entry.firstName, entry.nickname)]));
+  const entryById = new Map(entries.map((entry) => [entry.id, entry]));
+  const teamOfPerson = new Map(
+    teamsByTournament.flat().flatMap((entry) => entry.memberIds.map((memberId) => [memberId, entry.name] as const)),
+  );
+  const people = distinctPersonLabels(
+    assignments.map((entry) => entry.registrationId),
+    (id) => {
+      const person = entryById.get(id);
+      return person ? fullName(person.firstName, person.nickname) : undefined;
+    },
+    (id) => teamOfPerson.get(id),
+  );
   const tournamentById = new Map(tournaments.map((entry) => [entry.id, entry]));
   const ready = tournaments.filter((_, index) => teamsByTournament[index].length >= 2);
   const missing = tournaments.filter((_, index) => teamsByTournament[index].length < 2);
@@ -37,9 +48,10 @@ export default async function ScheduleAdminPage() {
   const end = rows.length > 0 ? Math.max(...rows.map((row) => row.startMinute + row.durationMinutes)) : null;
   const nextStart = nextItem?.startTime ? Number(nextItem.startTime.slice(0, 2)) * 60 + Number(nextItem.startTime.slice(3)) : null;
   const knownMatches = rows.filter((row) => row.homeTeamId !== null && row.awayTeamId !== null);
-  const refereeGaps = block
-    ? knownMatches.filter((row) => assignments.filter((entry) => entry.matchId === row.id).length < block.refereesPerMatch).length
-    : 0;
+  const perMatch = block ? refereesPerMatchFor(block.refereesPerMatch, rows.length, referees?.length ?? 0) : 0;
+  const refereeGaps = knownMatches.filter(
+    (row) => assignments.filter((entry) => entry.matchId === row.id).length < perMatch,
+  ).length;
   const timekeeperGaps = knownMatches.filter((row) => row.timekeeperTeamId === null).length;
   const showDivision = tournaments.length > 1;
 
@@ -109,6 +121,12 @@ export default async function ScheduleAdminPage() {
               <p className="hinweis">
                 Es gibt keine Helferrolle „Schiedsrichter“. Lege sie unter „Einstellungen“ an, dann verteilt der Plan die
                 Spiele auf die Freiwilligen.
+              </p>
+            )}
+            {block && referees !== null && referees.length > 0 && perMatch < block.refereesPerMatch && (
+              <p className="hinweis">
+                Es pfeift 1 Schiedsrichter pro Spiel. Für {block.refereesPerMatch} müsste bei {referees.length}{" "}
+                Freiwilligen jeder mehr als {MAX_REFEREE_GAMES} Spiele übernehmen.
               </p>
             )}
             {referees !== null && refereeGaps > 0 && (

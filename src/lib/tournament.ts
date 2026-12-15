@@ -6,6 +6,12 @@ export const DIVISION_LABELS: Record<Division, string> = {
   damen: "Damenturnier",
 };
 
+export const TEAM_NAME_PREFIX: Record<Division, string> = {
+  gemischt: "Team",
+  herren: "Herren",
+  damen: "Damen",
+};
+
 export const FORMAT_OPTIONS: { value: TournamentFormat; label: string; hint: string }[] = [
   { value: "jeder_gegen_jeden", label: "Jeder gegen jeden", hint: "Alle Teams spielen einmal gegeneinander." },
   { value: "gruppen_ko", label: "Gruppen + K.‑o.", hint: "Gruppenphase, danach K.-o.-Runde über Kreuz." },

@@ -14,6 +14,10 @@
   margin-top: 0;
 }
 
+.abschnitt > :not(h2) + h3 {
+  margin-top: 2.5rem;
+}
+
 .ablauf,
 .spiele,
 .kader {
@@ -156,6 +160,15 @@
 .tabelleBlock {
   max-width: 46rem;
   margin-bottom: 2.5rem;
+}
+
+.gruppenphase {
+  max-width: 46rem;
+  margin-bottom: 2.5rem;
+}
+
+.gruppenphase .tabelleBlock:last-of-type {
+  margin-bottom: 0.75rem;
 }
 
 .tabelleBlock h2 {

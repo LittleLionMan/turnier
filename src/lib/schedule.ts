@@ -358,6 +358,16 @@ export type FixedDuty = {
   timekeeper: number | null;
 };
 
+export const MAX_REFEREE_GAMES = 2;
+
+export function refereesPerMatchFor(maximum: number, matchCount: number, poolSize: number): number {
+  if (poolSize === 0) return 0;
+  for (let count = maximum; count > 1; count--) {
+    if (Math.ceil((matchCount * count) / poolSize) <= MAX_REFEREE_GAMES) return count;
+  }
+  return 1;
+}
+
 export function assignDuties(
   matches: DutyMatch[],
   teamIds: number[],
@@ -449,7 +459,76 @@ export function assignDuties(
     timekeeperResult.set(entry.key, timekeeper);
   }
 
+  const refereeTeam = new Map(referees.map((referee) => [referee.registrationId, referee.teamId]));
+  const notPlaying = (teamId: number | null, entry: DutyMatch) =>
+    teamId === null ||
+    (teamId !== entry.homeTeamId && teamId !== entry.awayTeamId && !overlaps(`t${teamId}`, entry.startMinute, entry.endMinute, 0));
+
+  rebalance({
+    people: referees.map((referee) => referee.registrationId),
+    load: refereeLoad,
+    prefix: "r",
+    holders: (key) => refereeResult.get(key) ?? [],
+    replace: (key, from, to) =>
+      refereeResult.set(
+        key,
+        (refereeResult.get(key) ?? []).map((id) => (id === from ? to : id)),
+      ),
+    available: (id, entry) => notPlaying(refereeTeam.get(id) ?? null, entry),
+  });
+  rebalance({
+    people: teamIds,
+    load: timekeeperLoad,
+    prefix: "k",
+    holders: (key) => {
+      const teamId = timekeeperResult.get(key);
+      return teamId === null || teamId === undefined ? [] : [teamId];
+    },
+    replace: (key, _from, to) => timekeeperResult.set(key, to),
+    available: (id, entry) => notPlaying(id, entry),
+  });
+
   return { referees: refereeResult, timekeepers: timekeeperResult };
+
+  function rebalance(options: {
+    people: number[];
+    load: Map<number, number>;
+    prefix: string;
+    holders: (key: string) => number[];
+    replace: (key: string, from: number, to: number) => void;
+    available: (id: number, entry: DutyMatch) => boolean;
+  }): void {
+    const { people, load, prefix, holders, replace, available } = options;
+    const loadOf = (id: number) => load.get(id) ?? 0;
+    const movable = sorted.filter((entry) => !fixed.has(entry.key));
+    let moved = true;
+    while (moved) {
+      moved = false;
+      const ordered = [...people].sort((a, b) => loadOf(a) - loadOf(b));
+      search: for (const low of ordered) {
+        for (const high of [...ordered].reverse()) {
+          if (loadOf(high) - loadOf(low) < 2) break;
+          for (const entry of movable) {
+            const current = holders(entry.key);
+            if (!current.includes(high) || current.includes(low)) continue;
+            if (!available(low, entry) || overlaps(`${prefix}${low}`, entry.startMinute, entry.endMinute, 0)) continue;
+            replace(entry.key, high, low);
+            busy.set(
+              `${prefix}${high}`,
+              (busy.get(`${prefix}${high}`) ?? []).filter(
+                (slot) => slot.start !== entry.startMinute || slot.end !== entry.endMinute,
+              ),
+            );
+            block(`${prefix}${low}`, entry.startMinute, entry.endMinute);
+            load.set(high, loadOf(high) - 1);
+            load.set(low, loadOf(low) + 1);
+            moved = true;
+            break search;
+          }
+        }
+      }
+    }
+  }
 }
 
 export function parseClock(value: string | null): number | null {
