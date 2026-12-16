@@ -22,6 +22,30 @@ export function todayInBerlin(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(new Date());
 }
 
+export const MATCH_START_LEAD_MINUTES = 60;
+
+export function minutesIntoEventDay(eventRow: EventRow, now: Date = new Date()): number | null {
+  if (!eventRow.eventDate) return null;
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const part = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find((entry) => entry.type === type)?.value);
+  const today = Date.UTC(part("year"), part("month") - 1, part("day"));
+  const eventDay = Date.parse(`${eventRow.eventDate}T00:00:00Z`);
+  return Math.round((today - eventDay) / 60_000) + part("hour") * 60 + part("minute");
+}
+
+export function canStartMatch(eventRow: EventRow, startMinute: number, now: Date = new Date()): boolean {
+  const current = minutesIntoEventDay(eventRow, now);
+  return current === null || current >= startMinute - MATCH_START_LEAD_MINUTES;
+}
+
 export function registrationDeadline(eventRow: EventRow): string | null {
   if (!eventRow.eventDate) return null;
   const deadline = new Date(`${eventRow.eventDate}T12:00:00Z`);

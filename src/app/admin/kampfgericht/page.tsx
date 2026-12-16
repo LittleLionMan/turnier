@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FinishGate, MatchClock } from "@/components/MatchClock";
 import type { MatchRow, TournamentRow } from "@/db/schema";
-import { getCurrentEvent } from "@/lib/event";
+import { canStartMatch, getCurrentEvent, MATCH_START_LEAD_MINUTES } from "@/lib/event";
 import { matchTitle, sourceLabel } from "@/lib/match-labels";
 import { formatClock } from "@/lib/schedule";
 import { listMatches } from "@/lib/schedule-store";
@@ -223,7 +223,8 @@ export default async function CourtPage({ searchParams }: PageProps) {
   const onField = rows.filter((row) => row.field === field);
   const live = onField.find((row) => row.status === "laeuft");
   const upcoming = onField.filter((row) => row.status === "geplant");
-  const ready = (row: MatchRow) => row.homeTeamId !== null && row.awayTeamId !== null;
+  const teamsKnown = (row: MatchRow) => row.homeTeamId !== null && row.awayTeamId !== null;
+  const ready = (row: MatchRow) => teamsKnown(row) && canStartMatch(eventRow, row.startMinute);
   const opened = live ? undefined : upcoming.find((row) => String(row.id) === spiel && ready(row));
   const active = live ?? opened;
   const next = active ? undefined : upcoming[0];
@@ -271,12 +272,17 @@ export default async function CourtPage({ searchParams }: PageProps) {
           <p className={styles.paarung}>
             {name(next.homeTeamId, next.homeSource)} <span>–</span> {name(next.awayTeamId, next.awaySource)}
           </p>
-          {ready(next) ? (
+          {!teamsKnown(next) ? (
+            <p className="hinweis">Die Teams stehen noch nicht fest. Erst müssen die Spiele davor beendet sein.</p>
+          ) : ready(next) ? (
             <Link href={`${fieldHref}&spiel=${next.id}`} className={`knopf ${styles.anpfiff}`}>
               Spiel öffnen
             </Link>
           ) : (
-            <p className="hinweis">Die Teams stehen noch nicht fest. Erst müssen die Spiele davor beendet sein.</p>
+            <p className="hinweis">
+              Das Spiel lässt sich ab {formatClock(next.startMinute - MATCH_START_LEAD_MINUTES)} Uhr öffnen, eine Stunde
+              vor dem geplanten Anpfiff.
+            </p>
           )}
         </section>
       )}

@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
 import { match, tournament, type MatchRow } from "@/db/schema";
-import { getCurrentEvent } from "@/lib/event";
+import { canStartMatch, getCurrentEvent } from "@/lib/event";
 import { advanceTournament } from "@/lib/progression";
 import { redistributeDuties } from "@/lib/schedule-store";
 import { requireAdmin } from "@/lib/session";
@@ -38,6 +38,7 @@ function clockAt(found: { row: MatchRow; limit: number }, now: Date): number {
 export async function startMatchAction(matchId: number): Promise<void> {
   const found = await ownMatch(matchId);
   if (!found || found.row.status !== "geplant" || found.row.homeTeamId === null || found.row.awayTeamId === null) return;
+  if (!canStartMatch(found.eventRow, found.row.startMinute)) return;
   const [busy] = await db
     .select({ id: match.id })
     .from(match)
